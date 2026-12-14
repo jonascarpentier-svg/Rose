@@ -1,0 +1,45 @@
+
+name: Build Les Tresors de la Rose
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "atelier/**"
+      - ".github/workflows/build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: atelier/package-lock.json
+
+      - name: Installer les dependances
+        working-directory: atelier
+        run: npm ci
+
+      - name: Compiler le site
+        working-directory: atelier
+        run: npm run build
+
+      - name: Archiver le site compile
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-lws
+          path: |
+            atelier/.next/standalone/
+            atelier/.next/static/
+            atelier/public/
+          include-hidden-files: true
+          retention-days: 7

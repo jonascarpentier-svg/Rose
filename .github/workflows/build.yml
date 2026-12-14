@@ -38,7 +38,15 @@ jobs:
           cp -r public .next/standalone/
           mkdir -p .next/standalone/.next
           cp -r .next/static .next/standalone/.next/static
-
+          
+      - name: Verifier le serveur autonome
+        working-directory: atelier
+        run: |
+          echo "Contenu du dossier standalone :"
+          ls -la .next/standalone/
+          test -f .next/standalone/server.js
+          test -f .next/standalone/package.json
+          
       - name: Archiver le site compile
         uses: actions/upload-artifact@v4
         with:

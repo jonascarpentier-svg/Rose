@@ -33,13 +33,19 @@ jobs:
         working-directory: atelier
         run: npm run build
 
+-     name: Preparer le site autonome
+      working-directory: atelier
+      run: |
+        cp -r public .next/standalone/
+        mkdir -p .next/standalone/.next
+        cp -r .next/static .next/standalone/.next/static
+          
+      -
       - name: Archiver le site compile
         uses: actions/upload-artifact@v4
         with:
           name: site-lws
-          path: |
-            atelier/.next/standalone/
-            atelier/.next/static/
-            atelier/public/
+          path: atelier/.next/standalone/
           include-hidden-files: true
           retention-days: 7
+
